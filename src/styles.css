@@ -97,4 +97,67 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 .progress > div { height: 100%; background: var(--accent); transition: width 0.2s; }
 .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .small { font-size: 12px; color: #666; }
+
+/* ---------- 地板公差装载模式 ---------- */
+.tol-panel .section h4 { color: #233; }
+.tol-view-switch { display: flex; gap: 4px; margin: 6px 0; }
+.tol-view-switch button {
+  flex: 1; padding: 5px 4px; font-size: 12px; border: 1px solid var(--border);
+  background: #f6f8fa; border-radius: 4px; cursor: pointer;
+}
+.tol-view-switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.tol-plan-view { background: #fbfcfd; border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
+.tol-view-mode-note { font-size: 11px; color: #555; padding: 2px 4px 4px; }
+.tol-svg { width: 100%; height: auto; display: block; }
+.tol-svg-elev { border-top: 1px dashed var(--border); margin-top: 2px; }
+.tol-elev-caption { font-size: 11px; color: #777; padding: 4px 4px 0; }
+.tol-gap-marker { cursor: pointer; }
+.tol-empty-hint { padding: 6px 4px; }
+.tol-scenario-box { background: #f6f8fa; border: 1px solid var(--border); border-radius: 6px; padding: 6px; margin-bottom: 6px; }
+.tol-scenario-row { display: flex; align-items: center; gap: 6px; margin: 3px 0; font-size: 12px; }
+.tol-scenario-row .mono { width: 42px; flex: none; }
+.tol-scenario-input { width: 56px; flex: none; padding: 2px 4px; font-size: 12px; }
+.tol-config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.tol-wall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.tol-rat-field label { width: 78px; font-size: 12px; }
+.tol-rat-field input { flex: 1; min-width: 0; padding: 3px 5px; font-size: 12px; }
+.tol-rat-field.compact label { width: auto; min-width: 64px; font-size: 11px; }
+.tol-rat-field.compact input { width: 52px; flex: none; }
+.tol-cand-field { flex-wrap: wrap; }
+.tol-cand-field input { flex: 1; min-width: 120px; }
+.tol-err { color: var(--danger); font-size: 11px; width: 100%; }
+.tol-issue-list { margin: 4px 0 0; padding-left: 18px; }
+.tol-issue-list li { margin: 2px 0; font-size: 12px; }
+.tol-box-card { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; background: #fff; overflow: hidden; }
+.tol-box-card.open { border-color: #b9c6d6; box-shadow: 0 1px 3px rgba(30, 60, 100, 0.08); }
+.tol-box-head { width: 100%; display: flex; align-items: center; gap: 8px; padding: 7px 9px; background: #f6f8fa; border: none; cursor: pointer; text-align: left; }
+.tol-box-title { flex: none; font-size: 13px; }
+.tol-box-summary { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tol-chevron { flex: none; font-size: 10px; color: #888; }
+.tol-box-body { padding: 8px 9px; border-top: 1px solid var(--border); }
+.tol-interval-head { font-size: 12px; color: #555; margin: 6px 0 4px; }
+.tol-interval-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.tol-axis-tag { width: 34px; flex: none; font-size: 12px; color: #555; }
+.tol-iv-input { display: flex; align-items: center; gap: 3px; font-size: 11px; color: #666; flex: 1; }
+.tol-iv-input > span { flex: none; }
+.tol-iv-input .field { margin: 0; flex: 1; }
+.tol-iv-input .tol-rat-field { width: 100%; }
+.tol-explain { font-size: 12px; line-height: 1.55; }
+.tol-cand-active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.18); }
+.tol-subhead { margin: 10px 0 4px; font-size: 12.5px; color: #333; }
+.tol-pair-row { border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; margin-bottom: 6px; cursor: pointer; background: #fff; }
+.tol-pair-row:hover { background: #f6f9ff; }
+.tol-pair-row.active { border-color: var(--danger); background: #fff5f5; }
+.tol-forming { margin-top: 3px; line-height: 1.5; }
+.tol-wall-list { border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+.tol-wall-row { display: grid; grid-template-columns: 52px 1fr auto auto 20px; gap: 6px; align-items: center; padding: 3px 7px; font-size: 11.5px; border-bottom: 1px solid #eef1f4; }
+.tol-wall-row:last-child { border-bottom: none; }
+.tol-wall-row.bad { background: #fff5f5; }
+.tol-wall-box { color: #333; }
+.tol-wall-name { color: #555; }
+.tol-wall-flag { text-align: center; font-weight: 700; }
+.tol-wall-row.bad .tol-wall-flag { color: var(--danger); }
+.tol-adopt-box { border: 1px solid var(--ok); background: #f1f9f2; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; }
+.tol-adopt-box.revoked { border-color: var(--danger); background: #fdf2f2; }
+.tol-adopt-box.stale { border-color: var(--warn); background: #fff8ec; }
 hr.sep { border: none; border-top: 1px solid var(--border); margin: 10px 0; }

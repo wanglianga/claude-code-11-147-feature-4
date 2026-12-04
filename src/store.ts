@@ -7,6 +7,15 @@ import {
   SearchRecord,
   ValidationRecord,
 } from './types';
+import {
+  TolAdopted,
+  TolCriterion,
+  TolEvidenceRecord,
+  TolMeasurements,
+  TolPlanningRecord,
+  ToleranceState,
+  withUpdatedMeasurements,
+} from './tolerance';
 
 /**
  * 应用状态与整笔撤销：每个可撤销动作把修改前的整个 ProjectState 压入 past，
@@ -33,6 +42,13 @@ export type Action =
   | { type: 'validate/record'; record: ValidationRecord }
   | { type: 'confirm/record'; record: ConfirmedRecord }
   | { type: 'search/record'; record: SearchRecord }
+  | { type: 'tol/init'; state: ToleranceState } // 载入样例/从名义工程生成/导入：整段替换公差切片
+  | { type: 'tol/load'; state: ToleranceState }
+  | { type: 'tol/measurements'; measurements: TolMeasurements } // 编辑测量资产：版本递增+资格撤销判定（可撤销）
+  | { type: 'tol/criterion'; criterion: TolCriterion } // 界面准则偏好，不影响资格
+  | { type: 'tol/planning'; record: TolPlanningRecord } // 候选规划覆盖记录（不入撤销栈）
+  | { type: 'tol/evidence'; record: TolEvidenceRecord } // 稳健证据（不入撤销栈）
+  | { type: 'tol/adopt'; adopted: TolAdopted } // 采用方案（可撤销）
   | { type: 'undo' }
   | { type: 'redo' };
 
@@ -128,6 +144,51 @@ export function reducer(state: AppState, action: Action): AppState {
 
     case 'search/record':
       return { ...state, project: { ...p, searchRecord: action.record } };
+
+    case 'tol/init':
+    case 'tol/load':
+      return commit(state, { ...p, tolerance: action.state });
+
+    case 'tol/measurements': {
+      const current: ToleranceState = p.tolerance ?? {
+        version: 1,
+        measVersion: 1,
+        measurements: action.measurements,
+        planning: null,
+        evidence: null,
+        adopted: null,
+        criterion: 'length-first',
+      };
+      const nextTol = withUpdatedMeasurements(current, action.measurements);
+      return commit(state, { ...p, tolerance: nextTol });
+    }
+
+    case 'tol/criterion': {
+      if (!p.tolerance) return state;
+      return { ...state, project: { ...p, tolerance: { ...p.tolerance, criterion: action.criterion } } };
+    }
+
+    case 'tol/planning': {
+      if (!p.tolerance) return state;
+      return { ...state, project: { ...p, tolerance: { ...p.tolerance, planning: action.record } } };
+    }
+
+    case 'tol/evidence': {
+      if (!p.tolerance) return state;
+      return { ...state, project: { ...p, tolerance: { ...p.tolerance, evidence: action.record } } };
+    }
+
+    case 'tol/adopt': {
+      const tol = p.tolerance;
+      if (!tol) return state;
+      const adopted = action.adopted;
+      const nextTol: ToleranceState = {
+        ...tol,
+        adopted,
+        evidence: { signature: adopted.signature, measVersion: adopted.measVersion, ranAt: adopted.adoptedAt, report: adopted.evidence },
+      };
+      return commit(state, { ...p, tolerance: nextTol });
+    }
 
     case 'undo': {
       if (state.past.length === 0) return state;

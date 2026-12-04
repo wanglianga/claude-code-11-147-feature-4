@@ -2,6 +2,7 @@
  * 领域模型：车厢、货物、摆放。全部几何量为正整数（位置为非负整数格）。
  * 重量/载重以有理数字符串存储（如 "10"、"2.5"、"5/2"），计算时解析为 Rat。
  */
+import type { ToleranceState } from './tolerance';
 
 export type IVec3 = [number, number, number];
 
@@ -108,6 +109,8 @@ export interface ProjectState {
   validation: ValidationRecord | null;
   confirmed: ConfirmedRecord | null;
   searchRecord: SearchRecord | null;
+  /** 地板公差装载模式切片（测量资产/候选规划/稳健证据/采用方案分别保存）；旧工程可能无此字段。 */
+  tolerance?: ToleranceState;
 }
 
 export function isInt(n: unknown): n is number {

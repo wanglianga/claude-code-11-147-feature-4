@@ -4,6 +4,7 @@ import CargoPanel from './components/CargoPanel';
 import Inspector from './components/Inspector';
 import ProjectPanel from './components/ProjectPanel';
 import TopBar from './components/TopBar';
+import TolerancePanel from './components/TolerancePanel';
 import ValidationPanel from './components/ValidationPanel';
 import Viewport3D from './components/Viewport3D';
 import {
@@ -21,7 +22,7 @@ import { initAppState, reducer } from './store';
 import { IVec3 } from './types';
 import { validateProject } from './validate';
 
-type Tab = 'inspect' | 'validate' | 'auto' | 'project';
+type Tab = 'inspect' | 'validate' | 'auto' | 'tolerance' | 'project';
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, undefined, () => initAppState(seedProject()));
@@ -221,6 +222,7 @@ export default function App() {
                 ['inspect', '检查器'],
                 ['validate', `校验${live.violations.length ? `(${live.violations.length})` : ''}`],
                 ['auto', '自动装载'],
+                ['tolerance', '公差地板'],
                 ['project', '工程'],
               ] as [Tab, string][]
             ).map(([k, label]) => (
@@ -242,6 +244,7 @@ export default function App() {
             )}
             {tab === 'validate' && <ValidationPanel project={project} live={live} dispatch={dispatch} onSelectCargo={selectCargo} />}
             {tab === 'auto' && <AutoLoadPanel project={project} dispatch={dispatch} />}
+            {tab === 'tolerance' && <TolerancePanel project={project} dispatch={dispatch} />}
             {tab === 'project' && <ProjectPanel project={project} dispatch={dispatch} />}
           </div>
         </div>

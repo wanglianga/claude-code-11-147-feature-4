@@ -29,9 +29,11 @@ export default function TopBar({
   onUndo,
   onRedo,
 }: Props) {
-  const { cargoVersion, draftVersion, validation, confirmed } = project;
+  const { cargoVersion, draftVersion, validation, confirmed, tolerance } = project;
   const valFresh = validation && validation.cargoVersion === cargoVersion && validation.draftVersion === draftVersion;
   const confFresh = confirmed && confirmed.cargoVersion === cargoVersion && confirmed.draftVersion === draftVersion;
+  const tolAdopted = tolerance?.adopted ?? null;
+  const tolFresh = tolAdopted && tolAdopted.status === 'adopted' && tolerance && tolAdopted.measVersion === tolerance.measVersion;
   return (
     <div className="topbar">
       <span className="title">三维装载</span>
@@ -63,6 +65,14 @@ export default function TopBar({
       <span className={`badge ${confFresh ? 'ok' : confirmed ? 'err' : ''}`}>
         {confFresh ? '确认✓有效' : confirmed ? '确认已失效' : '未确认'}
       </span>
+      {tolerance && (
+        <span
+          className={`badge ${tolFresh ? 'ok' : tolAdopted?.status === 'revoked' ? 'err' : tolAdopted ? 'warn' : ''}`}
+          title={tolAdopted?.revokeReason ?? '地板公差装载模式（z=0 不堆叠，区间最坏外廓保证）'}
+        >
+          {tolFresh ? '公差✓已采用' : tolAdopted?.status === 'revoked' ? '公差已撤销' : tolAdopted ? '公差待重判' : '公差模式'}
+        </span>
+      )}
       <span style={{ flex: 1 }} />
       <span className="badge">{saveNote}</span>
     </div>
